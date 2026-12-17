@@ -22,3 +22,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Private keys
+*.pem
+*.key
+
+# Supabase local configuration
+supabase/.temp/
+supabase/.branches/
+
+# Private quote collection
+365_days_of_happiness_quotes.json
+import_happiness_quotes.sql
+
+# Local test email function
+supabase/functions/test-email/

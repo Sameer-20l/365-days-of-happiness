@@ -1,0 +1,334 @@
+/* =====================================
+   WELCOME PAGE
+===================================== */
+
+.welcome-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            #f3dfe4,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at bottom left,
+            #f2e4cd,
+            transparent 45%
+        ),
+        #faf7f2;
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 540px;
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e9ded7;
+    border-radius: 32px;
+    padding: 36px;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(62, 48, 45, 0.08);
+    backdrop-filter: blur(16px);
+}
+
+.welcome-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #ae7380;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    font-size: 11px;
+}
+
+.welcome-stage {
+    width: 100%;
+}
+
+.welcome-icon {
+    width: 115px;
+    height: 115px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 32px auto 24px;
+    border-radius: 50%;
+    color: #ae7380;
+    background: linear-gradient(
+        135deg,
+        #faedef,
+        #f7f0e3
+    );
+}
+
+.welcome-card h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(30px, 6vw, 42px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+    color: #3e302d;
+    margin: 20px 0;
+}
+
+.welcome-highlight {
+    color: #ae7380;
+}
+
+.welcome-description {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #80665d;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.welcome-subtitle {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    font-style: italic;
+    color: #ae7380;
+    margin: 24px auto;
+}
+
+.welcome-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 20px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    background: #ae7380;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(174, 115, 128, 0.2);
+    transition:
+        background 200ms ease,
+        transform 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.welcome-button:hover {
+    transform: translateY(-2px);
+    background: #945c69;
+    box-shadow: 0 8px 25px rgba(174, 115, 128, 0.3);
+}
+
+.welcome-button:active {
+    transform: scale(0.98);
+}
+
+.welcome-button:focus-visible {
+    outline: 3px solid #d5a658;
+    outline-offset: 4px;
+}
+
+.welcome-message {
+    margin-top: 24px;
+    padding: 20px;
+    background: #faf7f2;
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #80665d;
+}
+
+.welcome-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.welcome-feature {
+    padding: 14px 16px;
+    text-align: left;
+    border-radius: 12px;
+    background: #faf7f2;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3e302d;
+}
+
+.welcome-delivery-card,
+.welcome-spam-card {
+    padding: 22px;
+    border-radius: 18px;
+    margin-top: 20px;
+}
+
+.welcome-delivery-card {
+    background: #f7f1e9;
+    border: 1px solid #e9ded7;
+}
+
+.welcome-spam-card {
+    background: #f9ece3;
+}
+
+.welcome-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    color: #ae7380;
+}
+
+.welcome-spam-card .welcome-info-icon {
+    color: #ab8054;
+}
+
+.welcome-delivery-card h3,
+.welcome-spam-card h3 {
+    color: #3e302d;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.welcome-delivery-card p,
+.welcome-spam-card p {
+    color: #80665d;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.welcome-signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    color: #ae7380;
+}
+
+.welcome-signature p {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.welcome-signature span {
+    color: #3e302d;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+.welcome-step-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.welcome-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 20px;
+    background: #e9ded7;
+    transition:
+        width 300ms ease,
+        background 300ms ease;
+}
+
+.welcome-dot.active {
+    width: 24px;
+    background: #ae7380;
+}
+
+.welcome-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #e9ded7;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: #80665d;
+}
+
+.welcome-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+.welcome-glow-one {
+    width: 400px;
+    height: 400px;
+    background: rgba(174, 115, 128, 0.12);
+    top: -100px;
+    right: -150px;
+}
+
+.welcome-glow-two {
+    width: 400px;
+    height: 400px;
+    background: rgba(213, 166, 88, 0.12);
+    bottom: -150px;
+    left: -150px;
+}
+
+@media (max-width: 480px) {
+
+    .welcome-page {
+        padding: 20px 14px;
+    }
+
+    .welcome-card {
+        border-radius: 24px;
+        padding: 28px 22px;
+    }
+
+    .welcome-icon {
+        width: 100px;
+        height: 100px;
+        margin-top: 28px;
+    }
+
+    .welcome-description {
+        font-size: 14px;
+    }
+
+    .welcome-delivery-card,
+    .welcome-spam-card {
+        padding: 18px;
+    }
+
+    .welcome-button {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .welcome-button,
+    .welcome-dot {
+        transition: none;
+    }
+
+    .welcome-button:hover {
+        transform: none;
+    }
+}

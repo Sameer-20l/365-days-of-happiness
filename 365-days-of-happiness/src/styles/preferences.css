@@ -1,0 +1,373 @@
+/* =====================================
+   PREFERENCES PAGE
+===================================== */
+
+.preferences-page {
+    width: 100%;
+    max-width: 580px;
+
+    margin: 0 auto;
+    padding: 12px 0 30px;
+}
+
+
+/* =====================================
+   HEADING
+===================================== */
+
+.preferences-heading {
+    text-align: center;
+    padding: 24px 12px 32px;
+}
+
+.preferences-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 84px;
+    height: 84px;
+
+    margin: 0 auto 24px;
+
+    border-radius: 50%;
+
+    background: #f5e6e9;
+    color: #ae7380;
+}
+
+.preferences-heading h1 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 500;
+
+    line-height: 1.3;
+    letter-spacing: -1px;
+
+    color: #3e302d;
+
+    margin: 0 0 16px;
+}
+
+.preferences-heading p {
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+    line-height: 1.8;
+    font-style: italic;
+
+    color: #80665d;
+
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+
+/* =====================================
+   MAIN CARD
+===================================== */
+
+.preferences-card {
+    padding: 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #e9ded7;
+    border-radius: 24px;
+
+    box-shadow:
+        0 12px 40px rgba(62, 48, 45, 0.05);
+}
+
+.preferences-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.preferences-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #ae7380;
+}
+
+.preferences-card-title svg {
+    flex-shrink: 0;
+}
+
+.preferences-card-title h2 {
+    font-family: Georgia, serif;
+
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    color: #3e302d;
+
+    margin: 0;
+}
+
+
+/* =====================================
+   STATUS
+===================================== */
+
+.preferences-status {
+    padding: 6px 11px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    flex-shrink: 0;
+}
+
+.preferences-status.active {
+    background: #eaf0e5;
+    color: #64856b;
+}
+
+.preferences-status.stopped {
+    background: #f2ece7;
+    color: #80665d;
+}
+
+
+/* =====================================
+   DELIVERY TIME
+===================================== */
+
+.preferences-delivery-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin: 24px 0;
+    padding: 20px 0;
+
+    border-top: 1px solid #e9ded7;
+    border-bottom: 1px solid #e9ded7;
+}
+
+.preferences-delivery-time > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #80665d;
+
+    font-size: 14px;
+}
+
+.preferences-delivery-time strong {
+    color: #3e302d;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   OPT-OUT BUTTON
+===================================== */
+
+.preferences-description {
+    color: #80665d;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+.preferences-stop-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    width: 100%;
+    padding: 14px 18px;
+
+    margin-top: 24px;
+
+    background: transparent;
+    color: #ae7380;
+
+    border: 1px solid #ae7380;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        color 200ms ease,
+        background 200ms ease;
+}
+
+.preferences-stop-button:hover:not(:disabled) {
+    background: #ae7380;
+    color: #ffffff;
+}
+
+.preferences-stop-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.preferences-stop-button:focus-visible {
+    outline: 3px solid #d5a658;
+    outline-offset: 4px;
+}
+
+
+/* =====================================
+   SUCCESS STATE
+===================================== */
+
+.preferences-confirmation {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+    padding: 20px;
+
+    background: #edf2e9;
+    border-radius: 16px;
+
+    color: #64856b;
+}
+
+.preferences-confirmation svg {
+    flex-shrink: 0;
+}
+
+.preferences-confirmation h3 {
+    font-family: inherit;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin: 0 0 10px;
+}
+
+.preferences-confirmation p {
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: #667563;
+    margin: 0;
+}
+
+
+/* =====================================
+   ERROR
+===================================== */
+
+.preferences-error {
+    color: #a14b4b;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    margin-top: 16px;
+}
+
+
+/* =====================================
+   CLOSING MESSAGE
+===================================== */
+
+.preferences-closing {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 10px;
+
+    text-align: center;
+
+    margin-top: 30px;
+
+    color: #ae7380;
+}
+
+.preferences-closing p {
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* =====================================
+   LOADING ANIMATION
+===================================== */
+
+.preferences-spinner {
+    animation: preferences-spin 1.5s linear infinite;
+}
+
+@keyframes preferences-spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 480px) {
+
+    .preferences-heading {
+        padding: 16px 8px 26px;
+    }
+
+    .preferences-heading p {
+        font-size: 15px;
+    }
+
+    .preferences-card {
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    .preferences-card-title h2 {
+        font-size: 17px;
+    }
+
+    .preferences-confirmation {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .preferences-spinner {
+        animation: none;
+    }
+
+    .preferences-stop-button {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,144 @@
+name: Deploy 365 Days of Happiness
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: happiness-production
+  cancel-in-progress: false
+
+jobs:
+
+  # =====================================
+  # BUILD REACT APPLICATION
+  # =====================================
+
+  build:
+
+    name: Build React Application
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate frontend configuration
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          test -n "$VITE_SUPABASE_URL"
+          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY"
+
+      - name: Build production application
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload production build
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+
+  # =====================================
+  # DEPLOY SUPABASE EDGE FUNCTIONS
+  # =====================================
+
+  deploy-backend:
+
+    name: Deploy Supabase Edge Functions
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: ${{ vars.SUPABASE_PROJECT_ID }}
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v2
+        with:
+          version: '3.7.0'
+
+      - name: Validate backend configuration
+        run: |
+          test -n "$SUPABASE_ACCESS_TOKEN"
+          test -n "$SUPABASE_PROJECT_ID"
+
+      - name: Deploy activation function
+        run: |
+          supabase functions deploy activate-invitation \
+            --project-ref "$SUPABASE_PROJECT_ID" --yes
+
+      - name: Deploy access link function
+        run: |
+          supabase functions deploy exchange-access-link \
+            --project-ref "$SUPABASE_PROJECT_ID" --yes
+
+      - name: Deploy daily email function
+        run: |
+          supabase functions deploy send-daily-email \
+            --project-ref "$SUPABASE_PROJECT_ID" --yes
+
+
+  # =====================================
+  # DEPLOY REACT FRONTEND
+  # =====================================
+
+  deploy-frontend:
+
+    name: Deploy GitHub Pages
+
+    needs:
+      - build
+      - deploy-backend
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

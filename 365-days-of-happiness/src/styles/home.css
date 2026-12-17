@@ -1,0 +1,299 @@
+ /* =====================================
+   HOME PAGE
+===================================== */
+
+.happiness-home {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+    padding: 12px 0;
+}
+
+
+/* =====================================
+   PERSONALISED GREETING
+===================================== */
+
+.home-greeting {
+    text-align: center;
+    padding: 26px 16px 36px;
+}
+
+.home-sun {
+    display: flex;
+    justify-content: center;
+
+    color: #d5a658;
+
+    margin-bottom: 24px;
+}
+
+.home-greeting h1 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(30px, 6vw, 46px);
+    font-weight: 500;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+    color: #3e302d;
+
+    margin: 0 0 18px;
+}
+
+.home-greeting p {
+    max-width: 380px;
+
+    margin: 0 auto;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    color: #80665d;
+}
+
+
+/* =====================================
+   DAILY SURPRISE CARD
+===================================== */
+
+.home-surprise-card {
+    position: relative;
+
+    padding: 36px;
+
+    background: #ffffff;
+
+    border-radius: 28px;
+    border: 1px solid #e9ded7;
+
+    box-shadow:
+        0 12px 40px rgba(62, 48, 45, 0.05);
+
+    text-align: center;
+}
+
+.home-day-label {
+    margin: 0 0 24px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: #ae7380;
+
+    letter-spacing: 2px;
+}
+
+.home-envelope {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 90px;
+    height: 90px;
+
+    margin: 12px auto 24px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #f5e6e9,
+        #f7efe3
+    );
+
+    color: #ae7380;
+}
+
+.home-surprise-card h2 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 500;
+
+    color: #3e302d;
+
+    line-height: 1.4;
+
+    margin: 0 0 16px;
+}
+
+.home-surprise-description {
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: #80665d;
+
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+
+/* =====================================
+   OPEN SURPRISE BUTTON
+===================================== */
+
+.home-surprise-button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 16px 20px;
+    margin-top: 28px;
+
+    border-radius: 14px;
+
+    background: #ae7380;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 6px 18px rgba(174, 115, 128, 0.18);
+
+    transition:
+        background 200ms ease,
+        transform 200ms ease;
+}
+
+.home-surprise-button:hover {
+    background: #945c69;
+    transform: translateY(-2px);
+}
+
+.home-surprise-button:active {
+    transform: scale(0.98);
+}
+
+.home-surprise-button:focus-visible {
+    outline: 3px solid #d5a658;
+    outline-offset: 4px;
+}
+
+
+/* =====================================
+   READ STATUS
+===================================== */
+
+.home-read-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 22px;
+
+    color: #64856b;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   WAITING, LOADING AND ERROR STATES
+===================================== */
+
+.home-waiting-note {
+    font-family: Georgia, serif;
+    font-style: italic;
+
+    color: #ae7380;
+    font-size: 15px;
+
+    margin-top: 24px;
+}
+
+.home-surprise-state {
+    min-height: 180px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    color: #ae7380;
+}
+
+.home-surprise-state h2 {
+    font-size: 23px;
+    margin: 0;
+}
+
+.home-surprise-state p {
+    color: #80665d;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.home-spinner {
+    animation: home-spin 1.5s linear infinite;
+}
+
+@keyframes home-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 480px) {
+
+    .happiness-home {
+        padding: 0;
+    }
+
+    .home-greeting {
+        padding: 20px 8px 28px;
+    }
+
+    .home-greeting p {
+        font-size: 15px;
+    }
+
+    .home-surprise-card {
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+
+    .home-envelope {
+        width: 78px;
+        height: 78px;
+    }
+
+    .home-surprise-button {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-spinner {
+        animation: none;
+    }
+
+    .home-surprise-button {
+        transition: none;
+    }
+
+    .home-surprise-button:hover {
+        transform: none;
+    }
+}

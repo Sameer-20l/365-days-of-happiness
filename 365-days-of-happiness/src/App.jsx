@@ -1,30 +1,94 @@
-import { motion } from "framer-motion";
-import { Sun } from "lucide-react";
+import {
+    HashRouter,
+    Routes,
+    Route
+} from "react-router-dom";
+
+import AppLayout from "./components/layout/AppLayout";
+
+import Activation from "./pages/Activation";
+import Welcome from "./pages/Welcome";
+import OpenQuote from "./pages/OpenQuote";
+import QuoteDetails from "./pages/QuoteDetails";
+import Home from "./pages/Home";
+import QuoteArchive from "./pages/QuoteArchive";
+import Birthday from "./pages/Birthday";
+import Preferences from "./pages/Preferences";
+
 
 function App() {
+
     return (
-        <main className="min-h-screen flex items-center justify-center p-6 bg-[#fff7f2]">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="text-center max-w-lg"
-            >
-                <Sun
-                    size={72}
-                    className="mx-auto mb-6 text-amber-400"
+
+        <HashRouter>
+
+            <Routes>
+
+                {/* Public routes */}
+
+                <Route
+                    path="/activate"
+                    element={<Activation />}
                 />
 
-                <h1 className="text-4xl md:text-6xl font-bold text-[#875365]">
-                    365 Days of Happiness
-                </h1>
+                <Route
+                    path="/welcome"
+                    element={<Welcome />}
+                />
 
-                <p className="mt-6 text-lg text-[#967178]">
-                    Because one birthday wish just didn't
-                    seem enough.
-                </p>
-            </motion.div>
-        </main>
+                <Route
+                    path="/open"
+                    element={<OpenQuote />}
+                />
+
+
+                {/* Session-protected application routes */}
+
+                <Route element={<AppLayout />}>
+
+                    <Route
+                        index
+                        element={<Home />}
+                    />
+
+                    <Route
+                        path="/quote/:id"
+                        element={<QuoteDetails />}
+                    />
+
+                    <Route
+                        path="/history"
+                        element={
+                            <QuoteArchive key="history" />
+                        }
+                    />
+
+                    <Route
+                        path="/favourites"
+                        element={
+                            <QuoteArchive
+                                key="favourites"
+                                favouritesOnly={true}
+                            />
+                        }
+                    />
+
+                    <Route
+                        path="/birthday"
+                        element={<Birthday />}
+                    />
+
+                    <Route
+                        path="/preferences"
+                        element={<Preferences />}
+                    />
+
+                </Route>
+
+            </Routes>
+
+        </HashRouter>
+
     );
 }
 
