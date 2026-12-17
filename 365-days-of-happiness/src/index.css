@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+:root {
+    font-family: "Segoe UI", sans-serif;
+    color: #503b3b;
+    background-color: #fff7f2;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+}
